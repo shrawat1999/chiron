@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/import-session-finalize.request.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "uploaded_assets",
+    "lecture_package_json"
+  ],
+  "properties": {
+    "uploaded_assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "asset_kind",
+          "storage_path",
+          "sha256",
+          "byte_size"
+        ],
+        "properties": {
+          "asset_kind": {
+            "type": "string",
+            "enum": [
+              "lecture_package_json",
+              "note_figures_zip",
+              "note_bundle_json",
+              "question_set_json",
+              "approval_manifest_json",
+              "validation_summary_json"
+            ]
+          },
+          "storage_path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "byte_size": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "lecture_package_json": {
+      "$ref": "https://example.com/schemas/lecture-package.schema.json"
+    }
+  }
+}

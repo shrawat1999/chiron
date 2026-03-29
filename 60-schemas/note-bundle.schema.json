@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/note-bundle.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "lecture_key",
+    "note_sections",
+    "high_yield_summary"
+  ],
+  "properties": {
+    "lecture_key": {
+      "type": "string"
+    },
+    "note_sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "topic_key",
+          "topic_title",
+          "sort_order",
+          "body_markdown",
+          "search_excerpt",
+          "high_yield",
+          "callouts",
+          "figures"
+        ],
+        "properties": {
+          "topic_key": {
+            "type": "string"
+          },
+          "topic_title": {
+            "type": "string"
+          },
+          "sort_order": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "body_markdown": {
+            "type": "string"
+          },
+          "search_excerpt": {
+            "type": "string"
+          },
+          "high_yield": {
+            "type": "boolean"
+          },
+          "callouts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "callout_type",
+                "label",
+                "text",
+                "sort_order"
+              ],
+              "properties": {
+                "callout_type": {
+                  "type": "string",
+                  "enum": [
+                    "lecturer_stressed",
+                    "key_distinction",
+                    "clinical_correlate",
+                    "figure_takeaway",
+                    "mnemonic_from_lecturer"
+                  ]
+                },
+                "label": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "sort_order": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "figures": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "figure_key",
+                "asset_filename",
+                "alt_text",
+                "legend_text",
+                "source_slide_ref",
+                "sort_order",
+                "is_primary"
+              ],
+              "properties": {
+                "figure_key": {
+                  "type": "string"
+                },
+                "asset_filename": {
+                  "type": "string"
+                },
+                "alt_text": {
+                  "type": "string"
+                },
+                "legend_text": {
+                  "type": "string"
+                },
+                "source_slide_ref": {
+                  "type": "string"
+                },
+                "sort_order": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "is_primary": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "high_yield_summary": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "summary_item_key",
+          "label",
+          "text",
+          "linked_topic_key"
+        ],
+        "properties": {
+          "summary_item_key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "linked_topic_key": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

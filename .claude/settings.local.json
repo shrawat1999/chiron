@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mv README-2.md README-2-duplicate.md)",
+      "Bash(mv 72-consistency-report.md 72-consistency-report-duplicate.md)",
+      "Bash(mv 73-line-count-report.md 73-line-count-report-duplicate.md)",
+      "Bash(mv 74-bundle-validation.py 74-bundle-validation-duplicate.py)"
+    ]
+  }
+}

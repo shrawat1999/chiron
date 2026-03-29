@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/search.response.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "query",
+    "page",
+    "page_size",
+    "total",
+    "topic_results",
+    "question_results"
+  ],
+  "properties": {
+    "query": {
+      "type": "string"
+    },
+    "page": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "page_size": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "topic_results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "result_id",
+          "note_section_id",
+          "topic_title",
+          "excerpt",
+          "high_yield",
+          "lecture_path",
+          "question_counts",
+          "href"
+        ],
+        "properties": {
+          "result_id": {
+            "type": "string"
+          },
+          "note_section_id": {
+            "type": "string"
+          },
+          "topic_title": {
+            "type": "string"
+          },
+          "excerpt": {
+            "type": "string"
+          },
+          "high_yield": {
+            "type": "boolean"
+          },
+          "lecture_path": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "course_slug",
+              "block_slug",
+              "week_slug",
+              "lecture_slug"
+            ],
+            "properties": {
+              "course_slug": {
+                "type": "string"
+              },
+              "block_slug": {
+                "type": "string"
+              },
+              "week_slug": {
+                "type": "string"
+              },
+              "lecture_slug": {
+                "type": "string"
+              }
+            }
+          },
+          "question_counts": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "A",
+              "B",
+              "C",
+              "total"
+            ],
+            "properties": {
+              "A": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "B": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "C": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "total": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "href": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "question_results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "result_id",
+          "question_id",
+          "question_type",
+          "stem_snippet",
+          "high_yield",
+          "lecture_path",
+          "href"
+        ],
+        "properties": {
+          "result_id": {
+            "type": "string"
+          },
+          "question_id": {
+            "type": "string"
+          },
+          "question_type": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C"
+            ]
+          },
+          "stem_snippet": {
+            "type": "string"
+          },
+          "high_yield": {
+            "type": "boolean"
+          },
+          "lecture_path": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "course_slug",
+              "block_slug",
+              "week_slug",
+              "lecture_slug"
+            ],
+            "properties": {
+              "course_slug": {
+                "type": "string"
+              },
+              "block_slug": {
+                "type": "string"
+              },
+              "week_slug": {
+                "type": "string"
+              },
+              "lecture_slug": {
+                "type": "string"
+              }
+            }
+          },
+          "href": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

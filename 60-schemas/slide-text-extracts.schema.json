@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/slide-text-extracts.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "slides"
+  ],
+  "properties": {
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "slide_ref",
+          "sort_order",
+          "source_filename",
+          "page_number",
+          "title_text",
+          "body_text",
+          "labels_text"
+        ],
+        "properties": {
+          "slide_ref": {
+            "type": "string"
+          },
+          "sort_order": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "source_filename": {
+            "type": "string"
+          },
+          "page_number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "title_text": {
+            "type": "string"
+          },
+          "body_text": {
+            "type": "string"
+          },
+          "labels_text": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

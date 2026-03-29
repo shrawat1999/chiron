@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/lecture-map.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "lecture_key",
+    "topic_units",
+    "global_flags"
+  ],
+  "properties": {
+    "lecture_key": {
+      "type": "string"
+    },
+    "topic_units": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "topic_key",
+          "topic_title",
+          "sort_order",
+          "emphasis_level",
+          "high_yield",
+          "question_worthy",
+          "allowed_question_types",
+          "figure_worthy",
+          "lecturer_stressed",
+          "exclude_from_questions",
+          "slide_refs",
+          "confidence_notes"
+        ],
+        "properties": {
+          "topic_key": {
+            "type": "string"
+          },
+          "topic_title": {
+            "type": "string"
+          },
+          "sort_order": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "emphasis_level": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "high_yield": {
+            "type": "boolean"
+          },
+          "question_worthy": {
+            "type": "boolean"
+          },
+          "allowed_question_types": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "figure_worthy": {
+            "type": "boolean"
+          },
+          "lecturer_stressed": {
+            "type": "boolean"
+          },
+          "exclude_from_questions": {
+            "type": "boolean"
+          },
+          "exclusion_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "slide_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confidence_notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "global_flags": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "speech_slide_conflicts",
+        "figure_heavy_lecture",
+        "many_low_confidence_spans",
+        "reduced_set_risk"
+      ],
+      "properties": {
+        "speech_slide_conflicts": {
+          "type": "boolean"
+        },
+        "figure_heavy_lecture": {
+          "type": "boolean"
+        },
+        "many_low_confidence_spans": {
+          "type": "boolean"
+        },
+        "reduced_set_risk": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

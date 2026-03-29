@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/import-session-create.request.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "lecture_identity",
+    "package_manifest"
+  ],
+  "properties": {
+    "lecture_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "course_slug",
+        "course_title",
+        "block_slug",
+        "block_title",
+        "week_slug",
+        "week_title",
+        "lecture_slug",
+        "lecture_title",
+        "lecture_date",
+        "lecturer_display_name",
+        "lecture_sort_order"
+      ],
+      "properties": {
+        "course_slug": {
+          "type": "string"
+        },
+        "course_title": {
+          "type": "string"
+        },
+        "block_slug": {
+          "type": "string"
+        },
+        "block_title": {
+          "type": "string"
+        },
+        "week_slug": {
+          "type": "string"
+        },
+        "week_title": {
+          "type": "string"
+        },
+        "lecture_slug": {
+          "type": "string"
+        },
+        "lecture_title": {
+          "type": "string"
+        },
+        "lecture_date": {
+          "type": "string"
+        },
+        "lecturer_display_name": {
+          "type": "string"
+        },
+        "lecture_sort_order": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "package_manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "package_hash",
+        "notes_hash",
+        "question_set_hash",
+        "approval_manifest_hash",
+        "figure_asset_count"
+      ],
+      "properties": {
+        "package_hash": {
+          "type": "string"
+        },
+        "notes_hash": {
+          "type": "string"
+        },
+        "question_set_hash": {
+          "type": "string"
+        },
+        "approval_manifest_hash": {
+          "type": "string"
+        },
+        "figure_asset_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

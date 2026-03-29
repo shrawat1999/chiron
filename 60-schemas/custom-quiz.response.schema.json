@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/custom-quiz.response.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "custom_quiz_id",
+    "status",
+    "requested_question_count",
+    "actual_question_count",
+    "question_ids",
+    "resume_href"
+  ],
+  "properties": {
+    "custom_quiz_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "in_progress",
+        "submitted",
+        "abandoned"
+      ]
+    },
+    "requested_question_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "actual_question_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "question_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "resume_href": {
+      "type": "string"
+    }
+  }
+}

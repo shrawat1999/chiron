@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/lecture-metadata.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "course_slug",
+    "course_title",
+    "block_slug",
+    "block_title",
+    "week_slug",
+    "week_title",
+    "lecture_slug",
+    "lecture_title",
+    "lecture_date",
+    "lecturer_display_name",
+    "lecture_sort_order",
+    "slide_file_order",
+    "media_filename",
+    "language",
+    "operator_name",
+    "source_local_timezone"
+  ],
+  "properties": {
+    "course_slug": {
+      "type": "string"
+    },
+    "course_title": {
+      "type": "string"
+    },
+    "block_slug": {
+      "type": "string"
+    },
+    "block_title": {
+      "type": "string"
+    },
+    "week_slug": {
+      "type": "string"
+    },
+    "week_title": {
+      "type": "string"
+    },
+    "lecture_slug": {
+      "type": "string"
+    },
+    "lecture_title": {
+      "type": "string"
+    },
+    "lecture_date": {
+      "type": "string"
+    },
+    "lecturer_display_name": {
+      "type": "string"
+    },
+    "lecture_sort_order": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "slide_file_order": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "media_filename": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string",
+      "const": "en"
+    },
+    "operator_name": {
+      "type": "string"
+    },
+    "source_local_timezone": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/report-create.request.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "target_type",
+    "target_id",
+    "lecture_version_id",
+    "issue_type"
+  ],
+  "properties": {
+    "target_type": {
+      "type": "string",
+      "enum": [
+        "lecture",
+        "note_section",
+        "question"
+      ]
+    },
+    "target_id": {
+      "type": "string"
+    },
+    "lecture_version_id": {
+      "type": "string"
+    },
+    "issue_type": {
+      "type": "string",
+      "enum": [
+        "incorrect_answer",
+        "misleading_explanation",
+        "outside_lecture_scope",
+        "typo_or_formatting",
+        "broken_image",
+        "missing_content",
+        "duplicate_question",
+        "other"
+      ]
+    },
+    "comment": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "issue_type": {
+            "const": "other"
+          }
+        },
+        "required": [
+          "issue_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "comment"
+        ],
+        "properties": {
+          "comment": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ]
+}

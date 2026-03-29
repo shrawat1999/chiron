@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/lecture-package.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "lecture_identity",
+    "lecture_map",
+    "note_bundle",
+    "question_set",
+    "approval_manifest",
+    "validation_report",
+    "source_hashes"
+  ],
+  "properties": {
+    "lecture_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "course_slug",
+        "course_title",
+        "block_slug",
+        "block_title",
+        "week_slug",
+        "week_title",
+        "lecture_slug",
+        "lecture_title",
+        "lecture_date",
+        "lecturer_display_name",
+        "lecture_sort_order"
+      ],
+      "properties": {
+        "course_slug": {
+          "type": "string"
+        },
+        "course_title": {
+          "type": "string"
+        },
+        "block_slug": {
+          "type": "string"
+        },
+        "block_title": {
+          "type": "string"
+        },
+        "week_slug": {
+          "type": "string"
+        },
+        "week_title": {
+          "type": "string"
+        },
+        "lecture_slug": {
+          "type": "string"
+        },
+        "lecture_title": {
+          "type": "string"
+        },
+        "lecture_date": {
+          "type": "string"
+        },
+        "lecturer_display_name": {
+          "type": "string"
+        },
+        "lecture_sort_order": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "lecture_map": {
+      "$ref": "https://example.com/schemas/lecture-map.schema.json"
+    },
+    "note_bundle": {
+      "$ref": "https://example.com/schemas/note-bundle.schema.json"
+    },
+    "question_set": {
+      "$ref": "https://example.com/schemas/question-set.schema.json"
+    },
+    "approval_manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "notes_status",
+        "question_set_status",
+        "operator_name",
+        "approved_at",
+        "reduced_set_exception"
+      ],
+      "properties": {
+        "notes_status": {
+          "type": "string",
+          "const": "approved"
+        },
+        "question_set_status": {
+          "type": "string",
+          "const": "approved"
+        },
+        "operator_name": {
+          "type": "string"
+        },
+        "approved_at": {
+          "type": "string"
+        },
+        "reduced_set_exception": {
+          "type": "boolean"
+        }
+      }
+    },
+    "validation_report": {
+      "$ref": "https://example.com/schemas/package-validation-report.schema.json"
+    },
+    "source_hashes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "media_sha256",
+        "slide_bundle_sha256"
+      ],
+      "properties": {
+        "media_sha256": {
+          "type": "string"
+        },
+        "slide_bundle_sha256": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

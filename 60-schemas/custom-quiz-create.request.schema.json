@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/custom-quiz-create.request.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scope",
+    "question_type_filter",
+    "high_yield_only",
+    "requested_question_count",
+    "shuffle"
+  ],
+  "properties": {
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "course_slugs",
+        "block_slugs",
+        "week_slugs",
+        "lecture_slugs",
+        "note_section_ids",
+        "explicit_question_ids",
+        "search_query"
+      ],
+      "properties": {
+        "course_slugs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "block_slugs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "week_slugs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "lecture_slugs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "note_section_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "explicit_question_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "search_query": {
+          "type": "string"
+        }
+      }
+    },
+    "question_type_filter": {
+      "type": "string",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "all"
+      ]
+    },
+    "high_yield_only": {
+      "type": "boolean"
+    },
+    "requested_question_count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 200
+    },
+    "shuffle": {
+      "type": "boolean"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/question-attempt.request.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "selected_option_key",
+    "started_at",
+    "submitted_at",
+    "answer_changed_before_submit"
+  ],
+  "properties": {
+    "selected_option_key": {
+      "type": "string",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "started_at": {
+      "type": "string"
+    },
+    "submitted_at": {
+      "type": "string"
+    },
+    "answer_changed_before_submit": {
+      "type": "boolean"
+    }
+  }
+}
